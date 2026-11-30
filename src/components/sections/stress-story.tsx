@@ -74,7 +74,7 @@ export function StressStory() {
   return (
     <Section tone="dark" flush aria-labelledby="stress-story-title">
       <div ref={ref} className="relative h-[420vh] motion-reduce:h-auto [@media(max-height:520px)]:h-auto">
-        <div className="sticky top-24 isolate h-[calc(100svh-108px)] overflow-hidden rounded-[24px] motion-reduce:static motion-reduce:h-auto [@media(max-height:520px)]:static [@media(max-height:520px)]:h-auto">
+        <div className="sticky top-24 isolate h-[calc(100dvh-108px)] overflow-hidden rounded-[24px] motion-reduce:static motion-reduce:h-auto [@media(max-height:520px)]:static [@media(max-height:520px)]:h-auto">
           {slides.map((slide, index) => (
             <Slide key={slide.image} slide={slide} index={index} progress={scrollYProgress} />
           ))}

@@ -163,8 +163,8 @@ export function Hero() {
   );
 
   return (
-    <div ref={root} data-hero style={{ height: "calc(max(100svh, 560px) + 250vh)" }}>
-      <div ref={stage} className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#071417]">
+    <div ref={root} data-hero style={{ height: "calc(max(100lvh, 560px) + 250vh)" }}>
+      <div ref={stage} className="relative h-[100lvh] min-h-[560px] overflow-hidden bg-[#071417]">
         <div data-hero-depth className="absolute inset-0 origin-top will-change-transform">
         <canvas ref={canvas} data-hero-canvas aria-hidden className="absolute inset-0 h-full w-full will-change-transform" />
 
@@ -173,7 +173,7 @@ export function Hero() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,rgba(7,20,23,0.92)_0%,rgba(7,20,23,0.55)_45%,rgba(7,20,23,0)_75%)]" />
 
         {/* Heading only — the intro copy lives in the next section */}
-        <div className="absolute inset-x-0 bottom-0 pb-[12vh] md:pb-[14vh]">
+        <div className="absolute inset-x-0 bottom-0 pb-[calc(12vh_+_100lvh_-_100svh)] md:pb-[14vh]">
           <div data-hero-title className="container-site">
             <h1 className="display max-w-[1080px] text-[32px] text-white sm:text-[44px] xl:text-[54px]">
               <span className="block overflow-hidden pb-[0.04em]">

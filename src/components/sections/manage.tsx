@@ -461,7 +461,7 @@ function MobileArchive({ steps, areaStart }: { steps: Step[]; areaStart: number[
 
   return (
     <div ref={track} className="relative mt-12 lg:hidden" style={{ height: "500vh" }}>
-      <div ref={stage} className="sticky flex w-full flex-col overflow-hidden bg-surface" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
+      <div ref={stage} className="sticky flex w-full flex-col overflow-hidden bg-surface" style={{ top: HEADER, height: `calc(100dvh - ${HEADER}px)` }}>
         {/* Image band — fills whatever height the content panel leaves */}
         <div className="relative min-h-[96px] flex-1 overflow-hidden">
           {manageAreas.map((a, i) => (
