@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Rich } from "@/components/rich";
+import { useAutoAdvance } from "@/components/motion/use-auto-advance";
+import { CarouselDots, SideArrows } from "@/components/carousel-controls";
 import type { Tone } from "@/components/section";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +22,7 @@ export type StackItem = {
 export function CardCarousel({ items, tone, className }: { items: readonly StackItem[]; tone: Tone; className?: string }) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const total = items.length;
   const dark = tone === "dark";
   const controlClass = cn(
@@ -31,10 +34,14 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
     setActive((index) => (index + step + total) % total);
   }
 
+  // Phone: auto-advance while on screen (any tap/swipe inside pauses it)
+  useAutoAdvance(root, () => move(1), total > 1);
+
   if (!total) return null;
 
   return (
-    <div className={className} role="region" aria-roledescription="carousel" aria-label="Why choose us">
+    <div ref={root} className={className} role="region" aria-roledescription="carousel" aria-label="Why choose us">
+      <div className="relative">
       <div
         className="grid [touch-action:pan-y_pinch-zoom]"
         onTouchStart={(event) => {
@@ -57,7 +64,7 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
             key={item.title}
             inert={index !== active}
             className={cn(
-              "col-start-1 row-start-1 grid motion-safe:transition-opacity motion-safe:duration-300",
+              "col-start-1 row-start-1 grid motion-safe:transition-opacity motion-safe:duration-1000 md:motion-safe:duration-300",
               index !== active && "invisible opacity-0",
             )}
           >
@@ -65,26 +72,15 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
           </div>
         ))}
       </div>
+      {total > 1 && <SideArrows tone={tone} onPrev={() => move(-1)} onNext={() => move(1)} />}
+      </div>
       {total > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
-          <button type="button" className={controlClass} aria-label="Previous card" onClick={() => move(-1)}>
+          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Previous card" onClick={() => move(-1)}>
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
-          <div className="flex items-center">
-            {items.map((item, index) => (
-              <button
-                key={item.title}
-                type="button"
-                className={cn("grid size-9 cursor-pointer place-items-center rounded-full focus-visible:outline-2", dark ? "text-gold" : "text-gold-deep")}
-                aria-label={`Show card ${index + 1}: ${item.title}`}
-                aria-current={index === active ? "true" : undefined}
-                onClick={() => setActive(index)}
-              >
-                <span className={cn("size-2.5 rounded-full border border-current", index === active && "bg-current")} />
-              </button>
-            ))}
-          </div>
-          <button type="button" className={controlClass} aria-label="Next card" onClick={() => move(1)}>
+          <CarouselDots count={total} active={active} onSelect={setActive} tone={tone} labels={items.map((item) => item.title)} />
+          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Next card" onClick={() => move(1)}>
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>
         </div>

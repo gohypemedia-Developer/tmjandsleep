@@ -4,6 +4,7 @@ import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Rich } from "@/components/rich";
+import { SwipeCards } from "@/components/swipe-cards";
 import { reliefTips, urgentCare } from "@/content/tmj";
 import { cn } from "@/lib/utils";
 
@@ -25,14 +26,15 @@ export function Contributing() {
           </Reveal>
         </div>
 
-        {/* Emergency | same-day */}
-        <RevealGroup className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-5 lg:mt-20">
+        {/* Emergency | same-day — swipeable slides on phones */}
+        <RevealGroup className="mt-12 md:mt-16 lg:mt-20">
+          <SwipeCards label="Urgent care warning signs">
           {urgentCare.map((t, i) => {
             const Icon = ICONS[i] ?? Siren;
             return (
               <RevealItem
                 key={t.title}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#252527_0%,#1c1c1e_55%)] ring-1 ring-cream/10 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(220,192,114,0.25)] hover:ring-gold/35"
+                className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#252527_0%,#1c1c1e_55%)] ring-1 ring-cream/10 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(220,192,114,0.25)] hover:ring-gold/35"
               >
                 <div className={cn("relative aspect-[16/10] overflow-hidden sm:aspect-[2/1]", t.image.bg)}>
                   <Image
@@ -84,6 +86,7 @@ export function Contributing() {
               </RevealItem>
             );
           })}
+          </SwipeCards>
         </RevealGroup>
 
         {/* What can help relieve jaw pain? */}

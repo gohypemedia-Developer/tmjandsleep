@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 export type PageSection = { id: string; label: string };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** How long the mobile pill shows its label before collapsing. */
+const PEEK_MS = 3000;
 
 /**
  * Floating "On this page" navigator for long article pages. Appears once the
@@ -20,6 +22,9 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
   const [visible, setVisible] = useState(false);
   const [current, setCurrent] = useState<number>(-1);
   const [open, setOpen] = useState(false);
+  // Mobile: the pill shows its label briefly, then shrinks to the round button
+  const [isMobile, setIsMobile] = useState(false);
+  const [peek, setPeek] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
@@ -57,6 +62,24 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
   useEffect(() => {
     if (!visible) setOpen(false);
   }, [visible]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Expand for 3s whenever the pill appears or the section changes, then collapse
+  useEffect(() => {
+    if (!visible) return;
+    setPeek(true);
+    const t = window.setTimeout(() => setPeek(false), PEEK_MS);
+    return () => window.clearTimeout(t);
+  }, [visible, current]);
+
+  const expanded = !isMobile || peek || open;
 
   useEffect(() => {
     if (!open) return;
@@ -135,11 +158,23 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
             aria-expanded={open}
             aria-controls="page-nav-list"
             onClick={() => setOpen((o) => !o)}
-            className="flex h-12 items-center gap-3 rounded-full bg-[#2b2b2b]/95 pr-2 pl-5 text-[14px] text-white shadow-[0_14px_32px_-16px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:bg-black"
+            aria-label={`On this page: ${label}`}
+            className={cn(
+              "flex h-12 items-center rounded-full bg-[#2b2b2b]/95 pr-2 text-[14px] text-white shadow-[0_14px_32px_-16px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[padding,background-color] duration-500 ease-(--ease-soft) hover:bg-black",
+              expanded ? "pl-5" : "pl-2",
+            )}
           >
-            <span className="hidden text-white/55 sm:inline">On this page</span>
-            <span className="max-w-[140px] truncate font-bold">{label}</span>
-            <span className="grid size-8 place-items-center rounded-full bg-gold text-ink">
+            <span
+              aria-hidden
+              className={cn(
+                "flex items-center gap-3 overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-500 ease-(--ease-soft)",
+                expanded ? "mr-3 max-w-[300px] opacity-100" : "mr-0 max-w-0 opacity-0",
+              )}
+            >
+              <span className="text-white/55">On this page</span>
+              <span className="max-w-[140px] truncate font-bold">{label}</span>
+            </span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold text-ink">
               <ChevronUp className={cn("size-4 transition-transform duration-300", !open && "rotate-180")} />
             </span>
           </button>

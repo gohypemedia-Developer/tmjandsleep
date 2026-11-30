@@ -2,6 +2,7 @@ import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Rich } from "@/components/rich";
+import { SwipeCards } from "@/components/swipe-cards";
 import { costs, fees, insuranceNote } from "@/content/tmj";
 
 const tables = [
@@ -30,9 +31,14 @@ export function Fees() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-16 grid gap-5 lg:mt-20 lg:grid-cols-2">
+        {/* Fee tables — swipeable slides on phones */}
+        <RevealGroup className="mt-16 lg:mt-20">
+          <SwipeCards label="Fee tables">
           {tables.map((t) => (
-            <RevealItem key={t.title} className="rounded-2xl bg-[linear-gradient(160deg,#252527_0%,#1c1c1e_55%)] p-8 ring-1 ring-cream/10 md:p-10">
+            <RevealItem
+              key={t.title}
+              className="w-full shrink-0 snap-start rounded-2xl bg-[linear-gradient(160deg,#252527_0%,#1c1c1e_55%)] p-6 ring-1 ring-cream/10 sm:p-8 md:p-10"
+            >
               <h3 className="display type-h4 text-cream">{t.title}</h3>
               <div className="mt-6 h-px bg-gradient-to-r from-gold/60 via-gold/25 to-transparent" />
               <table className="mt-2 w-full text-left">
@@ -55,6 +61,7 @@ export function Fees() {
               </table>
             </RevealItem>
           ))}
+          </SwipeCards>
         </RevealGroup>
 
         {/* Rebates, payment options and referrals */}
