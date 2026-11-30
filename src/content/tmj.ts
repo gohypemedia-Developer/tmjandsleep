@@ -39,11 +39,12 @@ export const glance = [
 
 /* ---------------- Urgent care ---------------- */
 
-export const urgentCare = [
-  {
+export const urgentCare = {
+  emergency: {
     label: "Emergency",
-    title: "Call triple zero (000) immediately for:",
-    image: { src: "/images/emergency-000.png", alt: "In an emergency call Triple Zero (000)", fit: "contain" as const, bg: "bg-[#e31e24]" },
+    title: "Call Triple Zero (000)",
+    accent: "Immediately",
+    tail: "For:",
     items: [
       "A sudden, extremely severe headache, especially one that peaks within seconds or minutes; or headache with facial droop, weakness, confusion, collapse or difficulty speaking. [3]",
       "Jaw discomfort with chest pressure, breathlessness, sweating, nausea or pain spreading to the arm, shoulder or back. A heart attack can cause jaw pain without obvious chest pain. Ask for an ambulance. [4]",
@@ -51,10 +52,12 @@ export const urgentCare = [
     ],
     note: "New blurred vision, double vision or loss of vision needs immediate emergency assessment. [6,7]",
   },
-  {
+  sameDay: {
     label: "Same day",
-    title: "Seek same-day medical or dental assessment for:",
-    image: { src: "/images/facial-pain.png", alt: "Person holding a painful jaw", fit: "cover" as const, bg: "bg-panel" },
+    title: "Seek Same-Day Medical",
+    accent: "or Dental Assessment",
+    tail: "For:",
+    image: { src: "/images/facial-pain.png", alt: "Person holding a painful jaw" },
     items: [
       "A jaw stuck open or a sudden major loss of mouth opening.",
       "Inability to eat or drink, significant facial injury, or fever with facial swelling.",
@@ -62,7 +65,7 @@ export const urgentCare = [
     ],
     note: "Arrange prompt assessment for steadily worsening one-sided pain, a persistent mouth ulcer or lump, or unexplained facial numbness. Repeated pain relief should not replace finding the cause. [7]",
   },
-];
+};
 
 /* ---------------- Relief ---------------- */
 
