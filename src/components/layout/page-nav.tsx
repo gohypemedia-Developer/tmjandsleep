@@ -26,6 +26,7 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
   const [isMobile, setIsMobile] = useState(false);
   const [peek, setPeek] = useState(true);
   const root = useRef<HTMLDivElement>(null);
+  const hasAutoOpened = useRef(false);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -61,6 +62,15 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
 
   useEffect(() => {
     if (!visible) setOpen(false);
+  }, [visible]);
+
+  // Auto-open the section list for 3s the first time PageNav appears
+  useEffect(() => {
+    if (!visible || hasAutoOpened.current) return;
+    hasAutoOpened.current = true;
+    setOpen(true);
+    const t = window.setTimeout(() => setOpen(false), 4000);
+    return () => window.clearTimeout(t);
   }, [visible]);
 
   useEffect(() => {
@@ -119,10 +129,10 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
               <motion.nav
                 id="page-nav-list"
                 aria-label="On this page"
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                transition={{ duration: 0.25, ease: EASE }}
+                exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                transition={{ duration: 0.45, ease: EASE }}
                 className="absolute right-0 bottom-full mb-2 w-[260px] origin-bottom-right rounded-2xl bg-[#2b2b2b]/95 p-2 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
               >
                 <p className="eyebrow px-3 pt-2 pb-1.5 text-[10.5px] text-gold">On this page</p>

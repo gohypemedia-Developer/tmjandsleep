@@ -21,7 +21,7 @@ const HEADER = 88;
  * PIN: how long it then stays pinned (hold → swap → hold).
  */
 const ENTER = 0.75;
-const PIN = 3.5;
+const PIN = 0.75;
 /**
  * Seconds the animation trails the scroll position. Kept short — Lenis
  * already smooths the scroll, and a long lag on top of it feels stuck.
@@ -92,13 +92,13 @@ export function IntroStory() {
           .fromTo("[data-img='1']", { clipPath: HIDDEN_RIGHT }, { clipPath: SHOWN, duration: P, ease: "power1.inOut" }, 0)
           .fromTo("[data-img-inner='1']", { scale: zoom }, { scale: 1, duration: P + 0.2 }, 0)
           .fromTo("[data-copy='1'] > *", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.3, ease: "power2.out", ...lazy }, P - 0.3)
-          // Pinned: hold slide 1 (P → P+1), then swap
-          .fromTo("[data-copy='1'] > *", { y: 0, autoAlpha: 1 }, { y: -40, autoAlpha: 0, stagger: 0.04, duration: 0.3, ease: "power1.in", ...lazy }, P + 1)
-          .fromTo("[data-img='1']", { clipPath: SHOWN }, { clipPath: HIDDEN_UP, duration: 0.8, ease: "power2.inOut", ...lazy }, P + 1.1)
-          .fromTo("[data-img-inner='1']", { yPercent: 0 }, { yPercent: reduce ? 0 : -8, duration: 0.8, ...lazy }, P + 1.1)
-          .fromTo("[data-img='2']", { clipPath: HIDDEN_LEFT }, { clipPath: SHOWN, duration: 0.9, ease: "power2.inOut", ...lazy }, P + 1.2)
-          .fromTo("[data-img-inner='2']", { scale: zoom }, { scale: 1, duration: 1.1, ...lazy }, P + 1.2)
-          .fromTo("[data-copy='2'] > *", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.3, ease: "power2.out", ...lazy }, P + 1.75)
+          // Pinned: fade out slide 1 copy completely before slide 2 copy enters
+          .fromTo("[data-copy='1'] > *", { y: 0, autoAlpha: 1 }, { y: -40, autoAlpha: 0, stagger: 0.02, duration: 0.15, ease: "power1.in", ...lazy }, P + 0.05)
+          .fromTo("[data-img='1']", { clipPath: SHOWN }, { clipPath: HIDDEN_UP, duration: 0.25, ease: "power2.inOut", ...lazy }, P + 0.12)
+          .fromTo("[data-img-inner='1']", { yPercent: 0 }, { yPercent: reduce ? 0 : -8, duration: 0.25, ...lazy }, P + 0.12)
+          .fromTo("[data-img='2']", { clipPath: HIDDEN_LEFT }, { clipPath: SHOWN, duration: 0.3, ease: "power2.inOut", ...lazy }, P + 0.2)
+          .fromTo("[data-img-inner='2']", { scale: zoom }, { scale: 1, duration: 0.35, ...lazy }, P + 0.2)
+          .fromTo("[data-copy='2'] > *", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.02, duration: 0.18, ease: "power2.out", ...lazy }, P + 0.42)
           // hold slide 2 until the pin releases
           .set({}, {}, P + PIN);
       });
@@ -294,9 +294,8 @@ function Slide({
           "relative z-10 bg-[#f8f6f2] px-5 pt-8 pb-14 sm:px-8 md:px-12 md:pt-10 md:pb-16",
           "lg:flex lg:items-center lg:bg-transparent lg:px-[clamp(40px,5vw,96px)] lg:pt-[calc(88px+24px)] lg:pb-16",
           imageSide === "right" && "lg:order-1",
-          // Beside a portrait the text column can be very wide: keep the copy block next to the
-          // photo (as on a 1024px screen) instead of floating in the middle of empty space
-          image.portrait && (imageSide === "right" ? "lg:justify-end lg:pr-[clamp(40px,5vw,96px)]" : "lg:justify-start"),
+          // Center the copy block in the text column beside a portrait so it doesn't leave a large gap on one side
+          image.portrait && "lg:justify-center",
         )}
       >
         <div data-copy={n} className="max-w-[580px]">

@@ -30,20 +30,11 @@ export type NavItem =
   | (NavLink & { kind: "dropdown"; links: NavLink[] })
   | (NavLink & { kind: "mega"; groups: NavGroup[] });
 
-/**
- * This project is the single landing page https://www.tmjandsleep.com.au/tmj-pain-headache/.
- * Every other menu / footer link goes to the matching page on the main live site.
- */
 export const TEMPLATE_PAGE = "/tmj-pain-headache/";
 
 /** The main live website. */
 export const LIVE = "https://www.tmjandsleep.com.au";
 const live = (path: string) => `${LIVE}${path}`;
-/**
- * Menu items the live site has no page for yet go to its home page.
- * Swap these for the real URLs as the pages are published.
- */
-const NO_PAGE_YET = live("/");
 
 /** Compare paths ignoring a trailing slash and #hash. */
 export const samePath = (a: string, b: string) => {
@@ -56,93 +47,93 @@ export const mainNav: NavItem[] = [
   {
     kind: "dropdown",
     label: "About Us",
-    href: live("/about/"),
+    href: live("/dr-manish-shah"),
     links: [
-      // The live site has a single About page for all three
-      { label: "Dr Manish Shah", href: live("/about/"), blurb: "Dentist, medical practitioner and sleep medicine graduate." },
-      { label: "Our Team", href: live("/about/"), blurb: "The people who look after you at the clinic." },
-      { label: "Our Practice", href: live("/about/"), blurb: "Our Sydney CBD clinic on Pitt Street." },
+      { label: "Dr. Manish Shah", href: live("/dr-manish-shah"), blurb: "Dentist, medical practitioner and sleep medicine graduate." },
+      { label: "Our Team", href: live("/our-team"), blurb: "The people who look after you at the clinic." },
+      { label: "Our Practice", href: live("/our-practice"), blurb: "Our Sydney CBD clinic on Pitt Street." },
     ],
   },
   {
     kind: "mega",
     label: "TMJ and Sleep",
-    href: TEMPLATE_PAGE,
+    href: live("/tmj-pain-and-headaches"),
     groups: [
       {
         heading: "TMJ Problems",
         links: [
-          { label: "TMJ Pain and Headaches", href: TEMPLATE_PAGE },
-          { label: "Jaw Clenching and Teeth Grinding", href: live("/bruxism-teeth-grinding-clenching-teeth/") },
-          { label: "Jaw Clicking and Locked Jaw", href: live("/dislocated-jaw/") },
-          { label: "Jaw Related Ear Pain and Tinnitus", href: live("/tmj-pain-and-ear-pain/") },
+          { label: "TMJ Pain and Headaches", href: live("/tmj-pain-and-headaches") },
+          { label: "Jaw Clenching and Teeth Grinding", href: live("/jaw-clenching-and-teeth-grinding") },
+          { label: "Jaw Clicking and Locked Jaw", href: live("/jaw-clicking-and-locked-jaw") },
+          { label: "Jaw Related Ear Pain and Tinnitus", href: live("/jaw-related-ear-pain-and-tinnitus") },
         ],
       },
       {
         heading: "TMJ Treatments",
         links: [
-          { label: "TMJ Treatment", href: live("/tmj-treatment/") },
-          { label: "Oral Appliances and Splints", href: NO_PAGE_YET },
-          { label: "TMJ Physiotherapy", href: NO_PAGE_YET },
-          { label: "Botox, Jaw Pain, Jaw Clenching and Teeth Grinding", href: NO_PAGE_YET },
+          { label: "TMJ Treatments", href: live("/tmj-treatments") },
+          { label: "Oral Appliances and Splints for TMJ", href: live("/oral-appliances-and-splints-for-tmj") },
+          { label: "TMJ Physiotherapy", href: live("/tmj-physiotherapy") },
+          { label: "Botox, Jaw Pain, Jaw Clenching and Teeth Grinding", href: live("/botox-jaw-pain-jaw-clenching-and-teeth-grinding") },
+          { label: "Injections Jaw Pain", href: live("/injections-jaw-pain") },
         ],
       },
       {
         heading: "Snoring and Sleep Apnoea",
         links: [
-          { label: "Snoring and Sleep Apnoea", href: live("/stop-snoring-solutions/") },
-          { label: "Mandibular Advancement Mouth Device", href: live("/snoring-sleep-apnoea-treatment-snoring-mouth-guard/") },
-          { label: "CPAP", href: live("/snoring-sleep-apnoea-treatment-cpap/") },
-          { label: "Myofunctional Therapy", href: NO_PAGE_YET },
-          { label: "Maxillary Expansion", href: NO_PAGE_YET },
-          { label: "ENT Surgery", href: NO_PAGE_YET },
-          { label: "Weight Loss", href: NO_PAGE_YET },
-          { label: "Maxillofacial Surgery", href: NO_PAGE_YET },
+          { label: "Snoring and Sleep Apnoea", href: live("/snoring-and-sleep-apnoea") },
+          { label: "Mandibular Advancement Mouth Device for Snoring and Sleep Apnoea", href: live("/mandibular-advancement-mouth-device-for-snoring-and-sleep-apnoea") },
+          { label: "CPAP for Snoring and Sleep Apnoea", href: live("/cpap-for-snoring-and-sleep-apnoea") },
+          { label: "Myofunctional Therapy for Snoring and Sleep Apnoea", href: live("/myofunctional-therapy-for-snoring-and-sleep-apnoea") },
+          { label: "Maxillary Expansion for Snoring and Sleep Apnoea", href: live("/maxillary-expansion-for-snoring-and-sleep-apnoea") },
+          { label: "ENT Surgery for Snoring and Sleep Apnoea", href: live("/ent-surgery-for-snoring-and-sleep-apnoea") },
+          { label: "Weight Loss for Snoring and Sleep Apnoea", href: live("/weight-loss-for-snoring-and-sleep-apnoea") },
+          { label: "Maxillofacial Surgery for Snoring and Sleep Apnoea", href: live("/maxillofacial-surgery-for-snoring-and-sleep-apnoea") },
         ],
       },
       {
         heading: "Children",
         links: [
-          { label: "Children Snoring and Sleep Apnoea", short: "Snoring and Sleep Apnoea", href: live("/snoring-sleep-apnea-children/") },
-          { label: "Children Mouth Breathing", short: "Mouth Breathing", href: NO_PAGE_YET },
-          { label: "Children Teeth Grinding", short: "Teeth Grinding", href: NO_PAGE_YET },
-          { label: "Children Bed Wetting", short: "Bed Wetting", href: NO_PAGE_YET },
-          { label: "Children ADHD", short: "ADHD", href: NO_PAGE_YET },
-          { label: "Children Adenoids and Tonsils", short: "Adenoids and Tonsils", href: NO_PAGE_YET },
-          { label: "Children ENT Surgery", short: "ENT Surgery", href: NO_PAGE_YET },
-          { label: "Children Myofunctional Therapy", short: "Myofunctional Therapy", href: NO_PAGE_YET },
-          { label: "Children Jaw Expansion and Sleep", short: "Jaw Expansion and Sleep", href: NO_PAGE_YET },
+          { label: "Children Snoring and Sleep Apnoea", short: "Snoring and Sleep Apnoea", href: live("/children-snoring-and-sleep-apnoea") },
+          { label: "Children Mouth Breathing", short: "Mouth Breathing", href: live("/children-mouth-breathing") },
+          { label: "Children Teeth Grinding", short: "Teeth Grinding", href: live("/children-teeth-grinding") },
+          { label: "Children Bed Wetting", short: "Bed Wetting", href: live("/children-bed-wetting") },
+          { label: "Children ADHD", short: "ADHD", href: live("/children-adhd") },
+          { label: "Children Adenoids and Tonsils", short: "Adenoids and Tonsils", href: live("/children-adenoids-and-tonsils") },
+          { label: "Children ENT Surgery", short: "ENT Surgery", href: live("/children-ent-surgery") },
+          { label: "Children Myofunctional Therapy", short: "Myofunctional Therapy", href: live("/children-myofunctional-therapy") },
+          { label: "Children Jaw Expansion and Sleep", short: "Jaw Expansion and Sleep", href: live("/children-jaw-expansion-and-sleep") },
         ],
       },
     ],
   },
-  { kind: "link", label: "Media", href: NO_PAGE_YET },
-  { kind: "link", label: "Payment Plans", href: NO_PAGE_YET },
+  { kind: "link", label: "Media", href: live("/media") },
+  { kind: "link", label: "Payment Plans", href: live("/payment-plans") },
 ];
 
-/** Right-hand header actions. The live site has no booking page yet, so booking goes to Contact Us. */
-export const contactLink: NavLink = { label: "Contact Us", href: live("/contact-us/") };
-export const bookLink: NavLink = { label: "Book With Us", href: site.bookingHref };
+/** Right-hand header actions. */
+export const contactLink: NavLink = { label: "Contact Us", href: live("/contact-us") };
+export const bookLink: NavLink = { label: "Book With Us", href: live("/book-with-us") };
 
 export const footerNav: Record<string, NavLink[]> = {
   "TMJ and Sleep": [
-    { label: "TMJ Pain and Headaches", href: TEMPLATE_PAGE },
-    { label: "Jaw Clenching and Teeth Grinding", href: live("/bruxism-teeth-grinding-clenching-teeth/") },
-    { label: "Jaw Clicking and Locked Jaw", href: live("/dislocated-jaw/") },
-    { label: "TMJ Treatment", href: live("/tmj-treatment/") },
-    { label: "Snoring and Sleep Apnoea", href: live("/stop-snoring-solutions/") },
-    { label: "Children Snoring and Sleep Apnoea", href: live("/snoring-sleep-apnea-children/") },
+    { label: "TMJ Pain and Headaches", href: live("/tmj-pain-and-headaches") },
+    { label: "Jaw Clenching and Teeth Grinding", href: live("/jaw-clenching-and-teeth-grinding") },
+    { label: "Jaw Clicking and Locked Jaw", href: live("/jaw-clicking-and-locked-jaw") },
+    { label: "TMJ Treatments", href: live("/tmj-treatments") },
+    { label: "Snoring and Sleep Apnoea", href: live("/snoring-and-sleep-apnoea") },
+    { label: "Children Snoring and Sleep Apnoea", href: live("/children-snoring-and-sleep-apnoea") },
   ],
   About: [
-    { label: "Dr Manish Shah", href: live("/about/") },
-    { label: "Our Team", href: live("/about/") },
-    { label: "Our Practice", href: live("/about/") },
-    { label: "Media", href: NO_PAGE_YET },
+    { label: "Dr. Manish Shah", href: live("/dr-manish-shah") },
+    { label: "Our Team", href: live("/our-team") },
+    { label: "Our Practice", href: live("/our-practice") },
+    { label: "Media", href: live("/media") },
   ],
   Contact: [
-    { label: "Book With Us", href: site.bookingHref },
-    { label: "Contact Us", href: contactLink.href },
-    { label: "Payment Plans", href: NO_PAGE_YET },
+    { label: "Book With Us", href: live("/book-with-us") },
+    { label: "Contact Us", href: live("/contact-us") },
+    { label: "Payment Plans", href: live("/payment-plans") },
   ],
 };
 
