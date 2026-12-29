@@ -34,9 +34,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /** Fixed header height (px) — the stage docks right below it. */
 const HEADER = 88;
 /** Scroll distance per treatment, as a fraction of the stage height. */
-const SCROLL_PER_STEP = 0.2;
+const SCROLL_PER_STEP = 0.14;
 /** Same, on phones / tablets. */
-const SCROLL_PER_STEP_MOBILE = 0.18;
+const SCROLL_PER_STEP_MOBILE = 0.14;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** One image per treatment area (from public/images). */
@@ -193,7 +193,7 @@ function DesktopArchive({ steps, areaStart }: { steps: Step[]; areaStart: number
   };
 
   return (
-    <div ref={track} className="relative mt-16 hidden lg:block" style={{ height: "500vh" }}>
+    <div ref={track} className="relative mt-8 hidden lg:block" style={{ height: "220vh" }}>
       <div
         ref={stage}
         className="@container sticky w-full overflow-hidden bg-surface"
@@ -234,7 +234,7 @@ function DesktopArchive({ steps, areaStart }: { steps: Step[]; areaStart: number
 
         {/* Light content panel (left) */}
         <div data-panel className="absolute top-0 left-0 z-20 h-full w-[64%] overflow-hidden bg-paper text-ink xl:w-[72%]">
-          <div className="absolute inset-y-0 left-0 flex w-[64cqw] flex-col px-[clamp(28px,3.2vw,56px)] pt-[clamp(16px,3vh,40px)] pb-[clamp(12px,2.5vh,32px)] xl:w-[72cqw]">
+          <div className="absolute inset-y-0 left-0 flex w-[64cqw] flex-col justify-center px-[clamp(28px,3.2vw,56px)] py-8 xl:w-[72cqw]">
             {/* hairline progress */}
             <div className="absolute inset-x-0 top-0 h-px bg-ink/10">
               <div data-progress className="h-full w-full origin-left scale-x-0 bg-gold-deep" />
@@ -244,7 +244,7 @@ function DesktopArchive({ steps, areaStart }: { steps: Step[]; areaStart: number
             <div data-meta className="eyebrow text-gold-deep">
               {current.area.area} · Our Integrated Approach
             </div>
-            <h3 className="display mt-2 text-[clamp(28px,5.6vh,56px)] leading-[1] text-ink">
+            <h3 className="display mt-2 text-[clamp(26px,4.4vh,46px)] leading-[1.04] text-ink">
               <span className="block overflow-hidden pb-[0.08em]">
                 <span data-title-line className="block">
                   <AnimatePresence mode="wait" initial={false}>
@@ -265,7 +265,7 @@ function DesktopArchive({ steps, areaStart }: { steps: Step[]; areaStart: number
             </h3>
 
             {/* Row 2: current treatment (left) + index (right) */}
-            <div className="mt-[clamp(12px,3vh,36px)] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-8 xl:gap-14">
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-8 xl:gap-12">
               <div data-meta className="grid min-h-0">
                 {steps.map((s, i) => (
                   <div

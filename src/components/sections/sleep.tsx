@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Rich } from "@/components/rich";
+import { SwipeCards } from "@/components/swipe-cards";
 import { cn } from "@/lib/utils";
 
 const cards = [
@@ -28,7 +30,7 @@ const cards = [
   },
 ];
 
-/** "Waking with jaw pain or headaches" — side-by-side 2-column layout (no horizontal scroll). */
+/** "Waking with jaw pain or headaches" — mobile swipe slider, desktop 2-column side-by-side grid. */
 export function Sleep() {
   return (
     <Section tone="light" id="sleep">
@@ -43,41 +45,47 @@ export function Sleep() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-8 grid gap-5 md:grid-cols-2">
-          {cards.map((c, i) => (
-            <RevealItem
-              key={c.title}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/[0.06] transition-colors hover:ring-gold-deep/40"
-            >
-              <div className={cn("relative aspect-[16/10] overflow-hidden", c.image.fit === "contain" ? "bg-white" : "bg-paper")}>
-                <Image
-                  src={c.image.src}
-                  alt={c.image.alt}
-                  fill
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  className={cn(
-                    "transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.03]",
-                    c.image.fit === "contain" ? "object-contain p-3" : "object-cover object-[50%_30%]",
-                  )}
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <p className="eyebrow text-gold-deep">
-                  {String(i + 1).padStart(2, "0")} <span className="text-ink/35">/ {String(cards.length).padStart(2, "0")}</span>
-                  <span className="ml-3">{c.label}</span>
-                </p>
-                <h3 className="type-h4 mt-3 font-display leading-[1.15] text-ink">{c.title}</h3>
-                <div className="mt-4 h-px bg-gradient-to-r from-gold-deep/50 via-gold-deep/20 to-transparent" />
-                <div className="copy mt-4">
-                  {c.body.map((p) => (
-                    <p key={p}>
-                      <Rich text={p} />
-                    </p>
-                  ))}
+        <RevealGroup className="mt-8">
+          <p className="eyebrow mb-2.5 flex items-center justify-end gap-1.5 text-[11px] text-gold-deep md:hidden" aria-hidden="true">
+            <span>Swipe</span>
+            <ArrowRight className="size-3.5" />
+          </p>
+          <SwipeCards label="Sleep apnoea and sleep study" tone="light">
+            {cards.map((c, i) => (
+              <RevealItem
+                key={c.title}
+                className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/[0.06] transition-colors hover:ring-gold-deep/40"
+              >
+                <div className={cn("relative aspect-[16/10] overflow-hidden", c.image.fit === "contain" ? "bg-white" : "bg-paper")}>
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className={cn(
+                      "transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.03]",
+                      c.image.fit === "contain" ? "object-contain p-3" : "object-cover object-[50%_30%]",
+                    )}
+                  />
                 </div>
-              </div>
-            </RevealItem>
-          ))}
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="eyebrow text-gold-deep">
+                    {String(i + 1).padStart(2, "0")} <span className="text-ink/35">/ {String(cards.length).padStart(2, "0")}</span>
+                    <span className="ml-3">{c.label}</span>
+                  </p>
+                  <h3 className="type-h4 mt-3 font-display leading-[1.15] text-ink">{c.title}</h3>
+                  <div className="mt-4 h-px bg-gradient-to-r from-gold-deep/50 via-gold-deep/20 to-transparent" />
+                  <div className="copy mt-4">
+                    {c.body.map((p) => (
+                      <p key={p}>
+                        <Rich text={p} />
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </RevealItem>
+            ))}
+          </SwipeCards>
         </RevealGroup>
       </div>
     </Section>
