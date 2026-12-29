@@ -21,6 +21,7 @@ export type StackItem = {
 
 export function CardCarousel({ items, tone, className }: { items: readonly StackItem[]; tone: Tone; className?: string }) {
   const [active, setActive] = useState(0);
+  const userMoved = useRef(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const total = items.length;
@@ -30,12 +31,15 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
     dark ? "border-gold/40 text-gold hover:bg-gold hover:text-ink" : "border-gold-deep/40 text-gold-deep hover:bg-gold-deep hover:text-paper",
   );
 
-  function move(step: number) {
+  function move(step: number, manual = false) {
+    if (manual) userMoved.current = true;
     setActive((index) => (index + step + total) % total);
   }
 
-  // Phone: auto-advance while on screen (any tap/swipe inside pauses it)
-  useAutoAdvance(root, () => move(1), total > 1);
+  // Phone: auto-advance while on screen (resets to first slide when visited unless manually moved)
+  useAutoAdvance(root, () => move(1), total > 1, () => {
+    if (!userMoved.current) setActive(0);
+  });
 
   if (!total) return null;
 
@@ -56,7 +60,7 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
           const touch = event.changedTouches[0];
           const dx = touch.clientX - start.x;
           const dy = touch.clientY - start.y;
-          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1, true);
         }}
       >
         {items.map((item, index) => (
@@ -72,15 +76,24 @@ export function CardCarousel({ items, tone, className }: { items: readonly Stack
           </div>
         ))}
       </div>
-      {total > 1 && <SideArrows tone={tone} onPrev={() => move(-1)} onNext={() => move(1)} />}
+      {total > 1 && <SideArrows tone={tone} onPrev={() => move(-1, true)} onNext={() => move(1, true)} />}
       </div>
       {total > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
-          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Previous card" onClick={() => move(-1)}>
+          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Previous card" onClick={() => move(-1, true)}>
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
-          <CarouselDots count={total} active={active} onSelect={setActive} tone={tone} labels={items.map((item) => item.title)} />
-          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Next card" onClick={() => move(1)}>
+          <CarouselDots
+            count={total}
+            active={active}
+            onSelect={(index) => {
+              userMoved.current = true;
+              setActive(index);
+            }}
+            tone={tone}
+            labels={items.map((item) => item.title)}
+          />
+          <button type="button" className={cn(controlClass, "max-md:hidden")} aria-label="Next card" onClick={() => move(1, true)}>
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>
         </div>
@@ -107,7 +120,7 @@ export function StackCards({ items, tone, className }: { items: readonly StackIt
   const { scrollYProgress } = useScroll({ target: list, offset: ["start start", "end end"] });
 
   return (
-    <div ref={list} className={cn("space-y-5 lg:space-y-8", className)}>
+    <div ref={list} className={cn("space-y-3 lg:space-y-5", className)}>
       {items.map((item, i) => (
         <StackCard key={item.title} item={item} index={i} total={items.length} progress={scrollYProgress} top={tops?.[i]} tone={tone} />
       ))}
@@ -151,27 +164,27 @@ function Card({ item: c, index: i, total, tone }: { item: StackItem; index: numb
     <article
       className={cn(
         "group grid overflow-hidden rounded-2xl ring-1 transition-[box-shadow] duration-500",
-        c.image && "lg:min-h-[440px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]",
+        c.image && "lg:min-h-[280px] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
         dark
           ? "bg-panel shadow-[0_-20px_50px_-24px_rgba(0,0,0,0.7)] ring-cream/10 hover:ring-gold/40"
           : "bg-paper shadow-[0_-20px_50px_-28px_rgba(0,0,0,0.3)] ring-ink/[0.06] hover:ring-gold-deep/40",
       )}
     >
       {c.image && <StackImage img={c.image} dark={dark} />}
-      <div className="flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-12">
+      <div className="flex flex-col justify-center p-5 sm:p-6 lg:p-7">
         <p className={cn("eyebrow", dark ? "text-gold" : "text-gold-deep")}>
           {String(i + 1).padStart(2, "0")} <span className={dark ? "text-cream/40" : "text-ink/35"}>/ {String(total).padStart(2, "0")}</span>
           {c.label && <span className="ml-3">{c.label}</span>}
         </p>
         <h3
           className={cn(
-            dark ? "type-h4 mt-4 leading-[1.15] text-cream uppercase" : "type-h4 mt-4 font-display leading-[1.15] text-ink",
+            dark ? "type-h4 mt-2.5 leading-[1.15] text-cream uppercase" : "type-h4 mt-2.5 font-display leading-[1.15] text-ink",
           )}
         >
           {c.title}
         </h3>
-        <div className={cn("mt-5 h-px bg-gradient-to-r to-transparent", dark ? "from-gold/60 via-gold/25" : "from-gold-deep/50 via-gold-deep/20")} />
-        <div className="copy mt-5">
+        <div className={cn("mt-3 h-px bg-gradient-to-r to-transparent", dark ? "from-gold/60 via-gold/25" : "from-gold-deep/50 via-gold-deep/20")} />
+        <div className="copy mt-3">
           {c.body.map((p) => (
             <p key={p}>
               <Rich text={p} />

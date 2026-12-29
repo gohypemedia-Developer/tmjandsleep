@@ -19,7 +19,7 @@ export function SideArrows({ tone, onPrev, onNext }: { tone: Tone; onPrev: () =>
   );
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 inset-y-6 z-10 md:hidden">
+    <div className="pointer-events-none absolute inset-x-0 inset-y-6 z-20 md:hidden">
       <div className="sticky top-[calc(50dvh-18px)] bottom-[calc(50dvh-18px)] flex justify-between">
         <button type="button" className={cn(button, "-ml-[18px]")} aria-label="Previous card" onClick={onPrev}>
           <ChevronLeft className="size-5" aria-hidden="true" />

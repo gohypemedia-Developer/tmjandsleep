@@ -14,12 +14,19 @@ export const AUTO_ADVANCE_MS = 4000;
  * Off for reduced motion and from the md breakpoint up.
  * Returns `pause()` for manual navigation (arrows, dots).
  */
-export function useAutoAdvance(target: RefObject<HTMLElement | null>, advance: () => void, enabled = true) {
+export function useAutoAdvance(
+  target: RefObject<HTMLElement | null>,
+  advance: () => void,
+  enabled = true,
+  onEnter?: () => void,
+) {
   const advanceRef = useRef(advance);
+  const onEnterRef = useRef(onEnter);
   const pausedUntil = useRef(0);
 
   useEffect(() => {
     advanceRef.current = advance;
+    onEnterRef.current = onEnter;
   });
 
   const pause = useCallback(() => {
@@ -49,7 +56,9 @@ export function useAutoAdvance(target: RefObject<HTMLElement | null>, advance: (
 
     const io = new IntersectionObserver(
       ([entry]) => {
+        const wasInView = inView;
         inView = entry.isIntersecting;
+        if (inView && !wasInView && mobile.matches) onEnterRef.current?.();
         start();
       },
       { threshold: 0.35 },

@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Rich } from "@/components/rich";
+import { SwipeCards } from "@/components/swipe-cards";
 
 const cards = [
   {
@@ -23,15 +25,15 @@ const cards = [
   },
 ];
 
-/** "Teeth grinding and jaw clenching" */
+/** "Teeth grinding and jaw clenching" — mobile swipe slider, desktop 2-column grid. */
 export function Headaches() {
   return (
     <Section tone="light" id="grinding">
       <div className="container-site">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <div>
             <SectionHeading tone="light" eyebrow="Bruxism" title="Teeth grinding and" accent="jaw clenching (bruxism)" />
-            <Reveal className="copy mt-8">
+            <Reveal className="copy mt-5">
               <p>
                 <Rich text="Bruxism means grinding, clenching or related jaw muscle activity. It can happen while awake or asleep and does not always cause harm. When symptoms develop, they may include sore jaw muscles, worn or sensitive teeth and temple headaches. [17,20,21]" />
               </p>
@@ -39,33 +41,39 @@ export function Headaches() {
           </div>
 
           <Reveal delay={0.1}>
-            <figure className="rounded-2xl bg-paper p-8 md:p-12">
+            <figure className="rounded-2xl bg-paper p-5">
               <Image
                 src="/images/night-guard.jpg"
                 alt="Clear night guard on a dental model"
                 width={400}
                 height={400}
-                className="mx-auto h-auto w-[240px] rounded-full mix-blend-multiply md:w-[280px]"
+                className="mx-auto h-auto w-[150px] rounded-full mix-blend-multiply md:w-[175px]"
               />
-              <figcaption className="eyebrow mt-6 text-center text-ink-soft">A night guard may protect teeth. Pain relief is a separate treatment goal.</figcaption>
+              <figcaption className="eyebrow mt-3 text-center text-[10.5px] text-ink-soft">A night guard may protect teeth. Pain relief is a separate treatment goal.</figcaption>
             </figure>
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-16 grid gap-5 md:grid-cols-2">
-          {cards.map((c) => (
-            <RevealItem key={c.title} className="rounded-2xl bg-ink p-6 text-cream sm:p-8 md:p-10">
-              <p className="eyebrow text-gold">{c.label}</p>
-              <h3 className="type-h3 mt-4 font-display leading-[1.1] text-gold">{c.title}</h3>
-              <div className="type-body mt-5 space-y-3 text-cream/80">
-                {c.body.map((p) => (
-                  <p key={p}>
-                    <Rich text={p} />
-                  </p>
-                ))}
-              </div>
-            </RevealItem>
-          ))}
+        <RevealGroup className="mt-6">
+          <p className="eyebrow mb-2.5 flex items-center justify-end gap-1.5 text-[11px] text-gold-deep md:hidden" aria-hidden="true">
+            <span>Swipe</span>
+            <ArrowRight className="size-3.5" />
+          </p>
+          <SwipeCards label="Grinding during sleep and night guards" tone="light">
+            {cards.map((c) => (
+              <RevealItem key={c.title} className="w-full shrink-0 snap-start rounded-2xl bg-ink p-6 text-cream">
+                <p className="eyebrow text-gold">{c.label}</p>
+                <h3 className="type-h3 mt-4 font-display leading-[1.1] text-gold">{c.title}</h3>
+                <div className="type-body mt-5 space-y-3 text-cream/80">
+                  {c.body.map((p) => (
+                    <p key={p}>
+                      <Rich text={p} />
+                    </p>
+                  ))}
+                </div>
+              </RevealItem>
+            ))}
+          </SwipeCards>
         </RevealGroup>
       </div>
     </Section>

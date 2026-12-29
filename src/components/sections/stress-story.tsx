@@ -1,153 +1,98 @@
-"use client";
-
-import { useRef, type ReactNode } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/section";
+import { SectionHeading } from "@/components/section-heading";
+import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Rich } from "@/components/rich";
+import { SwipeCards } from "@/components/swipe-cards";
+import { cn } from "@/lib/utils";
 
-const slides = [
+const cards = [
   {
-    image: "stress-and-jaw-pain",
-    position: "80% center",
-    eyebrow: "Daytime Clenching",
-    title: <>Can stress contribute <br /><span className="text-gold">to jaw pain?</span></>,
-  },
-  {
-    image: "jaw-clenching",
+    image: "/images/stress-story/jaw-clenching.webp",
     position: "24% center",
     eyebrow: "Stress & Jaw Clenching",
     title: "Yes.",
-    body: (
-      <p>
-        <Rich text="Stress may contribute to daytime clenching and jaw bracing. Persistent pain can also disrupt sleep and mood. [19,20]" />
-      </p>
-    ),
+    body: "Stress may contribute to daytime clenching and jaw bracing. Persistent pain can also disrupt sleep and mood. [19,20]",
+    accent: "dark" as const,
   },
   {
-    image: "pain-is-real",
+    image: "/images/stress-story/pain-is-real.webp",
     position: "77% center",
     eyebrow: "Without you noticing",
     title: "Concentrating, driving, or working under pressure",
-    body: (
-      <p>
-        <Rich text="These can trigger clenching or jaw bracing without you noticing. Stress and anxiety may contribute. [20]" />
-      </p>
-    ),
+    body: "These can trigger clenching or jaw bracing without you noticing. Stress and anxiety may contribute. [20]",
+    accent: "panel" as const,
   },
   {
-    image: "interacting-factors",
+    image: "/images/stress-story/interacting-factors.webp",
     position: "65% center",
     eyebrow: "A simple habit",
     title: "Check your jaw a few times a day.",
-    body: <p>At rest, let the muscles soften and keep your teeth slightly apart.</p>,
+    body: "At rest, let the muscles soften and keep your teeth slightly apart.",
+    accent: "panel" as const,
   },
   {
-    image: "personalized-care",
+    image: "/images/stress-story/personalized-care.webp",
     position: "76% center",
     title: "Support alongside treatment",
-    body: (
-      <>
-        <p>
-          If stress is part of the pattern, support for it can sit alongside jaw treatment{" "}
-          <span className="text-gold">
-            <Rich text="and a proper assessment of your pain. [19]" />
-          </span>
-        </p>
-      </>
-    ),
+    body: "If stress is part of the pattern, support for it can sit alongside jaw treatment and a proper assessment of your pain. [19]",
+    accent: "gold" as const,
   },
-] satisfies {
-  image: string;
-  position: string;
-  eyebrow?: string;
-  title: ReactNode;
-  body?: ReactNode;
-}[];
+];
 
-const segment = 1 / slides.length;
-
+/** "Daytime clenching — Can stress contribute to jaw pain?" — mobile swipe slider, desktop 2×2 grid. */
 export function StressStory() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 96px", "end end"] });
-
   return (
-    <Section tone="dark" flush aria-labelledby="stress-story-title">
-      <div ref={ref} className="relative h-[420vh] motion-reduce:h-auto [@media(max-height:520px)]:h-auto">
-        <div className="sticky top-24 isolate h-[calc(100dvh-108px)] overflow-hidden rounded-[24px] motion-reduce:static motion-reduce:h-auto [@media(max-height:520px)]:static [@media(max-height:520px)]:h-auto">
-          {slides.map((slide, index) => (
-            <Slide key={slide.image} slide={slide} index={index} progress={scrollYProgress} />
-          ))}
-
-          <div aria-hidden="true" className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2 motion-reduce:hidden [@media(max-height:520px)]:hidden">
-            {slides.map(({ image }, index) => (
-              <Dot key={image} progress={scrollYProgress} range={[segment * index, segment * (index + 1)]} />
-            ))}
-          </div>
+    <Section tone="dark">
+      <div className="container-site">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading eyebrow="Daytime Clenching" title="Can stress contribute" accent="to jaw pain?" />
+          <p className="eyebrow flex items-center justify-end gap-1.5 text-[11px] text-gold md:hidden" aria-hidden="true">
+            <span>Swipe</span>
+            <ArrowRight className="size-3.5" />
+          </p>
         </div>
+
+        <RevealGroup className="mt-6 lg:mt-10">
+          <SwipeCards label="Stress and daytime clenching" tone="dark">
+            {cards.map((card) => (
+              <RevealItem
+                key={card.title}
+                className={cn(
+                  "group relative w-full shrink-0 snap-start overflow-hidden rounded-2xl ring-1",
+                  card.accent === "gold"
+                    ? "bg-[linear-gradient(155deg,#252218_0%,#191815_100%)] ring-gold/40"
+                    : card.accent === "dark"
+                      ? "bg-ink ring-gold/25"
+                      : "bg-panel ring-cream/10",
+                )}
+              >
+                <div className="grid h-full sm:grid-cols-[140px_1fr] lg:grid-cols-[170px_1fr]">
+                  <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:h-full">
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 639px) 86vw, 170px"
+                      className="object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.04]"
+                      style={{ objectPosition: card.position }}
+                    />
+                    <div className="absolute inset-0 bg-ink/20" />
+                  </div>
+                  <div className="flex flex-col justify-center p-6">
+                    {card.eyebrow && <p className="eyebrow text-[11px] text-gold">{card.eyebrow}</p>}
+                    <h3 className={cn("type-h4 font-display leading-snug text-cream", card.eyebrow && "mt-2")}>{card.title}</h3>
+                    <p className="type-note mt-2 text-cream/80">
+                      <Rich text={card.body} />
+                    </p>
+                  </div>
+                </div>
+              </RevealItem>
+            ))}
+          </SwipeCards>
+        </RevealGroup>
       </div>
     </Section>
-  );
-}
-
-function Slide({
-  slide,
-  index,
-  progress,
-}: {
-  slide: (typeof slides)[number];
-  index: number;
-  progress: MotionValue<number>;
-}) {
-  const first = index === 0;
-  const last = index === slides.length - 1;
-  const start = index * segment;
-  const end = (index + 1) * segment;
-  const fade = segment * 0.14;
-  const backgroundOpacity = useTransform(progress, [start - fade, start + fade], [first ? 1 : 0, 1]);
-  const textOpacity = useTransform(progress, [start, start + fade, end - fade, end], [first ? 1 : 0, 1, 1, last ? 1 : 0]);
-  const y = useTransform(progress, [start, start + fade, end - fade, end], [first ? 0 : 18, 0, 0, last ? 0 : -18]);
-  const Heading = first ? "h2" : "h3";
-
-  return (
-    <div className="absolute inset-0 motion-reduce:relative [@media(max-height:520px)]:relative">
-      <motion.div aria-hidden="true" style={{ opacity: backgroundOpacity }} className="absolute inset-0 bg-surface motion-reduce:opacity-100! [@media(max-height:520px)]:opacity-100!">
-        <Image
-          src={`/images/stress-story/${slide.image}.webp`}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: slide.position }}
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(18,17,16,0.70)_0%,rgba(18,17,16,0.48)_62%,rgba(18,17,16,0.72)_100%)]" />
-      </motion.div>
-      <motion.div
-        style={{ opacity: textOpacity, y }}
-        className="relative z-10 mx-auto flex h-full w-full max-w-[960px] flex-col items-center justify-center px-5 py-12 text-center motion-reduce:min-h-[55svh] motion-reduce:transform-none! motion-reduce:opacity-100! [@media(max-height:520px)]:transform-none! [@media(max-height:520px)]:opacity-100!"
-      >
-        {slide.eyebrow && <p className="eyebrow mb-5 text-gold">{slide.eyebrow}</p>}
-        <Heading
-          id={first ? "stress-story-title" : undefined}
-          className={first ? "display text-[clamp(2.25rem,7vw,5rem)] text-cream" : "font-display text-[clamp(1.875rem,5vw,3.75rem)] leading-tight text-cream"}
-        >
-          {slide.title}
-        </Heading>
-        {slide.body && (
-          <div className="type-lead mt-4 max-w-[680px] space-y-3 text-cream/90">
-            {slide.body}
-          </div>
-        )}
-      </motion.div>
-    </div>
-  );
-}
-
-function Dot({ progress, range }: { progress: MotionValue<number>; range: [number, number] }) {
-  const scaleX = useTransform(progress, range, [0, 1]);
-  return (
-    <span className="relative block h-[3px] w-10 overflow-hidden rounded-full bg-cream/25">
-      <motion.span style={{ scaleX }} className="absolute inset-0 origin-left bg-gold" />
-    </span>
   );
 }

@@ -34,9 +34,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /** Fixed header height (px) — the stage docks right below it. */
 const HEADER = 88;
 /** Scroll distance per treatment, as a fraction of the stage height. */
-const SCROLL_PER_STEP = 0.55;
+const SCROLL_PER_STEP = 0.2;
 /** Same, on phones / tablets. */
-const SCROLL_PER_STEP_MOBILE = 0.5;
+const SCROLL_PER_STEP_MOBILE = 0.18;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** One image per treatment area (from public/images). */
@@ -59,11 +59,11 @@ export function Manage() {
   const areaStart = useMemo(() => manageAreas.map((_, k) => steps.findIndex((s) => s.areaIdx === k)), [steps]);
 
   return (
-    <Section tone="dark" flush id="treatment" className="pt-24 md:pt-32">
+    <Section tone="dark" flush id="treatment" className="pt-8 md:pt-12">
       <div className="container-site">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
           <SectionHeading eyebrow="Our Approach" title="TMJ and jaw pain" accent="treatment options" />
-          <Reveal className="copy lg:pt-9">
+          <Reveal className="copy lg:pt-6">
             <p className="type-lead text-cream">
               <Rich text="For painful TMD, care generally starts with conservative, reversible approaches. The aim is to improve comfort and function while avoiding unnecessary permanent changes to the teeth or bite. [1,16]" />
             </p>
@@ -266,26 +266,27 @@ function DesktopArchive({ steps, areaStart }: { steps: Step[]; areaStart: number
 
             {/* Row 2: current treatment (left) + index (right) */}
             <div className="mt-[clamp(12px,3vh,36px)] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-8 xl:gap-14">
-              <div data-meta className="min-h-0">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={active}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    className="max-w-[680px] border-t border-ink/15 pt-4"
+              <div data-meta className="grid min-h-0">
+                {steps.map((s, i) => (
+                  <div
+                    key={s.item.title}
+                    aria-hidden={i !== active}
+                    inert={i !== active}
+                    className={cn(
+                      "col-start-1 row-start-1 max-w-[680px] border-t border-ink/15 pt-4 transition-[opacity,transform,visibility] duration-400 ease-(--ease-soft)",
+                      i === active ? "visible translate-y-0 opacity-100" : cn("invisible opacity-0", i < active ? "-translate-y-3" : "translate-y-3"),
+                    )}
                   >
-                    <h4 className="font-display text-[clamp(24px,3.6vh,32px)] leading-[1.2] text-ink">{current.item.title}</h4>
+                    <h4 className="font-display text-[clamp(24px,3.6vh,32px)] leading-[1.2] text-ink">{s.item.title}</h4>
                     <div className="mt-3 space-y-3 text-[clamp(16px,2.2vh,19px)] leading-[1.65] text-ink">
-                      {current.item.body.map((p) => (
+                      {s.item.body.map((p) => (
                         <p key={p}>
                           <Rich text={p} />
                         </p>
                       ))}
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                ))}
               </div>
 
               {/* Index: every area is a row; the current area expands to list its treatments */}
@@ -559,17 +560,17 @@ function MobileArchive({ steps, areaStart }: { steps: Step[]; areaStart: number[
 
 function WhyChoose() {
   return (
-    <div className="container-site pt-24 pb-24 md:pt-32 md:pb-32">
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-20">
+    <div className="container-site pt-9 pb-8 md:pt-12 md:pb-12">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-14">
         <Reveal>
           <p className="eyebrow text-gold">Why choose us</p>
-          <h3 className="display type-h2 mt-4 text-cream">
+          <h3 className="display type-h2 mt-2.5 text-cream">
             Why choose Sydney Centre for TMJ and Sleep Therapy <span className="text-gold">in Sydney CBD?</span>
           </h3>
         </Reveal>
       </div>
 
-      <CardCarousel items={whyChoose} tone="dark" className="mt-12" />
+      <CardCarousel items={whyChoose} tone="dark" className="mt-8" />
     </div>
   );
 }

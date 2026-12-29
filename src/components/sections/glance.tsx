@@ -9,10 +9,10 @@ import { glance } from "@/content/tmj";
 export function Glance() {
   return (
     <Section tone="light">
-      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className="container-site grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <SectionHeading tone="light" eyebrow="The short version" title="Jaw pain" accent="at a glance" />
-          <Reveal delay={0.1} className="mt-10">
+          <Reveal delay={0.1} className="mt-6">
             <figure className="group overflow-hidden rounded-2xl bg-paper ring-1 ring-ink/[0.06]">
               <div className="relative aspect-[3/2] overflow-hidden">
                 <Image
@@ -28,11 +28,11 @@ export function Glance() {
           </Reveal>
         </div>
 
-        <div className="lg:pt-9">
+        <div className="lg:pt-4">
           <Reveal>
             <ul className="divide-y divide-ink/10 border-y border-ink/10">
               {glance.map((g) => (
-                <li key={g} className="type-body flex gap-4 py-4 text-ink">
+                <li key={g} className="type-body flex gap-4 py-3 text-ink">
                   <span aria-hidden className="mt-[0.75em] h-px w-5 shrink-0 bg-gold-deep" />
                   <span>
                     <Rich text={g} />
@@ -42,7 +42,7 @@ export function Glance() {
             </ul>
           </Reveal>
 
-          <Reveal className="mt-8 flex gap-4 rounded-2xl bg-paper p-6 ring-1 ring-gold-deep/35">
+          <Reveal className="mt-6 flex gap-4 rounded-2xl bg-paper p-5 ring-1 ring-gold-deep/35">
             <TriangleAlert className="mt-0.5 size-5 shrink-0 text-gold-deep" strokeWidth={1.75} />
             <p className="type-body text-ink">
               Sudden or severe symptoms need a different response.{" "}

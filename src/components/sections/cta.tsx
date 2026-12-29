@@ -31,7 +31,7 @@ export function Cta() {
       <div className="relative z-10 container-site">
         <SectionHeading align="center" eyebrow="Take the First Step" title="Book a jaw pain" accent="assessment in Sydney" />
 
-        <Reveal className="copy mx-auto mt-8 max-w-[760px] text-center">
+        <Reveal className="copy mx-auto mt-5 max-w-[760px] text-center">
           <p>
             If jaw pain keeps returning or changes how you eat, sleep or work, book an assessment. We will listen to the pattern, examine the relevant
             structures and explain the next step.
@@ -40,22 +40,22 @@ export function Cta() {
           <p className="type-lead text-cream">Book online or call {site.phoneDisplay} to book or discuss the appointment. No referral needed.</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <Reveal delay={0.1} className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <ArrowButton href={site.bookingHref}>Book a Jaw Pain Assessment</ArrowButton>
           <ArrowButton href={site.phoneHref} tone="dark" icon={<Phone className="size-4" />}>
             Call {site.phoneDisplay}
           </ArrowButton>
         </Reveal>
-        <p className="mx-auto mt-6 flex max-w-[640px] items-start justify-center gap-2 type-note text-center text-cream/75">
+        <p className="mx-auto mt-5 flex max-w-[640px] items-start justify-center gap-2 type-note text-center text-cream/75">
           <MapPin className="mt-1 size-4 shrink-0 text-gold" />
           <span>
             Sydney Centre for TMJ and Sleep Therapy, {site.address.join(", ")}. Monday to Friday, 9 am to 5 pm.
           </span>
         </p>
 
-        <Reveal data-trail-off className="mx-auto mt-16 max-w-[860px] rounded-2xl bg-panel p-8 text-center ring-1 ring-cream/10 md:p-10">
-          <h3 className="display type-h3 text-cream">Important information</h3>
-          <div className="copy mt-4">
+        <Reveal data-trail-off className="mx-auto mt-8 max-w-[860px] rounded-2xl bg-panel p-6 text-center ring-1 ring-cream/10 md:p-7">
+          <h3 className="display type-h4 text-cream">Important information</h3>
+          <div className="copy mt-2">
             <p>
               This page provides general information and does not replace an individual assessment. Treatment suitability, benefits, risks and costs
               vary.

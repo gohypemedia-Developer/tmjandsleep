@@ -51,10 +51,13 @@ export function Rich({ text }: { text: string }) {
                 href={`#ref-${n}`}
                 onClick={(e) => {
                   const el = document.getElementById(`ref-${n}`);
-                  if (el && lenis) {
-                    e.preventDefault();
-                    window.location.hash = `ref-${n}`;
-                    lenis.scrollTo(el, { offset: -128, duration: 1.1 });
+                  if (el) {
+                    window.dispatchEvent(new Event("references:open"));
+                    if (lenis) {
+                      e.preventDefault();
+                      window.location.hash = `ref-${n}`;
+                      window.setTimeout(() => lenis.scrollTo(el, { offset: -128, duration: 1.1 }), 180);
+                    }
                   }
                 }}
                 className="underline decoration-gold-deep/45 underline-offset-2 transition-colors hover:text-ink hover:decoration-current"

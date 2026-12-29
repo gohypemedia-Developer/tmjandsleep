@@ -13,11 +13,11 @@ const figures: { src: string; w: number; h: number; alt: string; caption?: strin
 export function Neck() {
   return (
     <Section tone="dark">
-      <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="container-site grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow="Headaches, Neck & Jaw" title="Jaw-related headaches" accent="and neck pain" />
 
-          <Reveal className="mt-10">
+          <Reveal className="mt-6">
             <h3 className="eyebrow text-gold">Jaw-related headaches</h3>
             <div className="copy mt-4">
               <p className="type-lead text-cream">
@@ -29,7 +29,7 @@ export function Neck() {
             </div>
           </Reveal>
 
-          <Reveal className="mt-10 border-t border-cream/10 pt-8">
+          <Reveal className="mt-6 border-t border-cream/10 pt-6">
             <h3 className="eyebrow text-gold">Neck pain, posture and jaw pain</h3>
             <div className="copy mt-4">
               <p>
@@ -42,12 +42,12 @@ export function Neck() {
           </Reveal>
         </div>
 
-        <div className="space-y-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
           {figures.map((f, i) => (
             <Reveal key={f.src} delay={i * 0.08}>
-              <figure className="rounded-2xl bg-panel p-4 ring-1 ring-cream/10">
-                <Image src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="(min-width: 1024px) 540px, 100vw" className="w-full rounded-xl" />
-                {f.caption && <figcaption className="eyebrow mt-4 mb-1 text-cream/65">{f.caption}</figcaption>}
+              <figure className="rounded-2xl bg-panel p-3 ring-1 ring-cream/10">
+                <Image src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="(min-width: 1024px) 460px, 100vw" className="max-h-[260px] w-full rounded-xl object-contain" />
+                {f.caption && <figcaption className="eyebrow mt-2.5 mb-0.5 text-[10.5px] text-cream/65">{f.caption}</figcaption>}
               </figure>
             </Reveal>
           ))}

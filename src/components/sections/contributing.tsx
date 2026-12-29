@@ -77,7 +77,7 @@ function CardBody({ items, note }: { items: string[]; note: string }) {
     <>
       <div aria-hidden className="mt-5 h-px w-20 bg-gradient-to-r from-gold/80 to-gold/20 sm:mt-6" />
 
-      <ul className="mt-6 space-y-4">
+      <ul className="mt-4 space-y-2.5">
         {items.map((item) => (
           <li key={item} className="type-note flex gap-3 text-cream/80 sm:gap-3.5">
             <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-gold sm:w-4" />
@@ -88,8 +88,8 @@ function CardBody({ items, note }: { items: string[]; note: string }) {
         ))}
       </ul>
 
-      <div className="mt-auto pt-6 sm:pt-7">
-        <p className="type-note flex gap-3 border-t border-cream/10 pt-5 text-cream/85">
+      <div className="mt-auto pt-4 sm:pt-5">
+        <p className="type-note flex gap-3 border-t border-cream/10 pt-4 text-cream/85">
           <TriangleAlert className="mt-1 size-4 shrink-0 text-gold" strokeWidth={1.75} />
           <span>
             <Rich text={note} />
@@ -108,13 +108,13 @@ function CardBody({ items, note }: { items: string[]; note: string }) {
 function EmergencyCard() {
   return (
     <RevealItem className={CARD}>
-      <div className="relative h-[172px] overflow-hidden bg-[linear-gradient(170deg,#f2474d_0%,#e31e24_45%,#b80d14_100%)]">
+      <div className="relative h-[132px] overflow-hidden bg-[linear-gradient(170deg,#f2474d_0%,#e31e24_45%,#b80d14_100%)]">
         <div aria-hidden className="absolute -top-16 -left-10 size-56 rounded-full bg-white/15 blur-2xl" />
-        <div className={cn("relative flex h-[144px] items-center gap-4 sm:gap-5", SIDES)}>
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_10px_25px_-8px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-rotate-12 sm:size-16">
-            <Phone className="size-6 fill-[#e31e24] text-[#e31e24] sm:size-7" strokeWidth={1.5} />
+        <div className={cn("relative flex h-[104px] items-center gap-4 sm:gap-5", SIDES)}>
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_10px_25px_-8px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-rotate-12 sm:size-14">
+            <Phone className="size-5 fill-[#e31e24] text-[#e31e24] sm:size-6" strokeWidth={1.5} />
           </span>
-          <span className="font-sans text-[48px] leading-none font-black tracking-tight text-white sm:text-[58px]">000</span>
+          <span className="font-sans text-[40px] leading-none font-black tracking-tight text-white sm:text-[48px]">000</span>
           <span className="text-[13px] leading-snug text-white/90">
             In an emergency call
             <br />
@@ -123,7 +123,7 @@ function EmergencyCard() {
         </div>
       </div>
 
-      <div className={cn("relative -mt-7 flex flex-1 flex-col rounded-t-[26px] pt-8 pb-6 sm:pb-8 md:pb-10", PANEL, SIDES)}>
+      <div className={cn("relative -mt-7 flex flex-1 flex-col rounded-t-[26px] pt-6 pb-5 sm:pb-6", PANEL, SIDES)}>
         <div className="flex h-8 items-center justify-between">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#e31e24]/15 py-1.5 pr-3.5 pl-1.5 ring-1 ring-[#e31e24]/55">
             <span aria-hidden className="flex size-[18px] items-center justify-center rounded-full bg-[#e31e24] text-[11px] leading-none font-black text-white">
@@ -134,7 +134,7 @@ function EmergencyCard() {
           <EmergencySiren className="-mr-2" />
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4">
           <CardTitle title={emergency.title} accent={emergency.accent} tail={emergency.tail} />
         </div>
         <CardBody items={emergency.items} note={emergency.note} />
@@ -146,7 +146,7 @@ function EmergencyCard() {
 function SameDayCard() {
   return (
     <RevealItem className={CARD}>
-      <div className="relative h-[242px] overflow-hidden bg-panel">
+      <div className="relative h-[180px] overflow-hidden bg-panel">
         <Image
           src={sameDay.image.src}
           alt={sameDay.image.alt}
@@ -156,7 +156,7 @@ function SameDayCard() {
         />
       </div>
 
-      <div className={cn("relative -mt-7 flex flex-1 flex-col rounded-tr-[26px] pt-[18px] pb-6 sm:pb-8 md:pb-10", PANEL, SIDES)}>
+      <div className={cn("relative -mt-7 flex flex-1 flex-col rounded-tr-[26px] pt-[16px] pb-5 sm:pb-6", PANEL, SIDES)}>
         {/* Folder tab rising above the panel, holding the badge */}
         <div
           className={cn("absolute bottom-full left-0 flex h-11 w-[176px] items-center rounded-tr-[22px] sm:w-[192px] md:w-[208px]", "pl-6 sm:pl-8 md:pl-10")}
@@ -174,7 +174,7 @@ function SameDayCard() {
           style={{ background: `radial-gradient(circle at 100% 0, transparent 21.5px, ${PANEL_TOP} 22px)` }}
         />
 
-        <div className="mt-6 flex items-start justify-between gap-4">
+        <div className="mt-4 flex items-start justify-between gap-4">
           <CardTitle title={sameDay.title} accent={sameDay.accent} tail={sameDay.tail} />
           <ToothIcon className="mt-1" />
         </div>
@@ -206,8 +206,8 @@ function ReliefCard() {
         </defs>
       </svg>
 
-      <div className="relative grid items-center gap-6 p-6 sm:p-8 md:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-        <JawOrbit className="w-[260px] sm:w-[300px] lg:w-full lg:max-w-[340px]" />
+      <div className="relative grid items-center gap-5 p-5 sm:p-6 md:p-7 lg:grid-cols-[minmax(0,4.2fr)_minmax(0,7.8fr)] lg:gap-6">
+        <JawOrbit className="w-[220px] sm:w-[250px] lg:w-full lg:max-w-[270px]" />
 
         <div>
           <h2 className="type-h3 font-display leading-[1.15] text-cream">
@@ -260,7 +260,7 @@ export function Contributing() {
         </div>
 
         {/* Emergency | same-day — swipeable slides on phones */}
-        <RevealGroup className="mt-12 md:mt-16 lg:mt-20">
+        <RevealGroup className="mt-8 md:mt-10">
           <SwipeCards label="Urgent care warning signs">
             <EmergencyCard />
             <SameDayCard />

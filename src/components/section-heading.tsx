@@ -16,9 +16,9 @@ type Props = {
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const group: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
-const fade: Variants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } };
-const rise: Variants = { hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1, ease: EASE } } };
+const group: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
+const fade: Variants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } };
+const rise: Variants = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } } };
 
 /** Standard section header: small eyebrow + uppercase display heading. */
 export function SectionHeading({ eyebrow, title, accent, as: Tag = "h2", tone = "dark", align = "left", className }: Props) {
@@ -28,26 +28,23 @@ export function SectionHeading({ eyebrow, title, accent, as: Tag = "h2", tone = 
       variants={group}
       initial={reduce ? false : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.1 }}
       className={cn(align === "center" && "text-center", className)}
     >
       <motion.p variants={fade} className={cn("eyebrow", tone === "dark" ? "text-gold" : "text-gold-deep")}>
         {eyebrow}
       </motion.p>
-      <Tag className={cn("display type-h2 mt-4 break-words", tone === "dark" ? "text-cream" : "text-ink")}>
-        <span className="block overflow-hidden pb-[0.06em]">
-          <motion.span variants={rise} className="block">
-            {title}
-          </motion.span>
-        </span>
-        {accent && (
-          <span className="block overflow-hidden pb-[0.06em]">
-            <motion.span variants={rise} className={cn("block", tone === "dark" ? "text-gold" : "text-gold-deep")}>
-              {accent}
-            </motion.span>
-          </span>
-        )}
-      </Tag>
+      <motion.div variants={rise} className="mt-2.5">
+        <Tag className={cn("display type-h2 break-words", tone === "dark" ? "text-cream" : "text-ink")}>
+          {title}
+          {accent && (
+            <>
+              {" "}
+              <span className={tone === "dark" ? "text-gold" : "text-gold-deep"}>{accent}</span>
+            </>
+          )}
+        </Tag>
+      </motion.div>
     </motion.div>
   );
 }

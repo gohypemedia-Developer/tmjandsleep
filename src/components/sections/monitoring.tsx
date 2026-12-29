@@ -20,13 +20,13 @@ const AREAS = [
 export function Monitoring() {
   return (
     <Section tone="light" id="clinic">
-      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className="container-site grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <SectionHeading tone="light" eyebrow="Dentistry & Medicine" title="A doctor and dentist" accent="assessing your condition" />
           {/* "Teeth, muscles, joints, headaches and sleep can all matter." */}
-          <RevealGroup className="mt-10 grid grid-cols-2 gap-3 md:gap-4">
+          <RevealGroup className="mt-5 grid grid-cols-2 gap-3">
             {AREAS.map((a) => (
-              <RevealItem key={a.label} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.06]">
+              <RevealItem key={a.label} className="group relative aspect-[16/10] overflow-hidden rounded-xl bg-white ring-1 ring-ink/[0.06]">
                 <Image
                   src={a.src}
                   alt={a.alt}
@@ -44,7 +44,7 @@ export function Monitoring() {
             ))}
           </RevealGroup>
         </div>
-        <div className="lg:pt-9">
+        <div className="lg:pt-4">
           <Reveal className="copy">
             <p className="type-lead text-ink">Jaw pain crosses the boundary between dentistry and medicine. Teeth, muscles, joints, headaches and sleep can all matter.</p>
             <p>
@@ -58,10 +58,10 @@ export function Monitoring() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.1} className="mt-10 rounded-2xl bg-paper p-8 ring-1 ring-ink/[0.06] md:p-10">
+          <Reveal delay={0.1} className="mt-5 rounded-2xl bg-paper p-5 ring-1 ring-ink/[0.06] md:p-6">
             <h3 className="eyebrow text-gold-deep">Visiting our clinic</h3>
-            <p className="type-h4 mt-4 font-display leading-[1.2] text-ink">Sydney Centre for TMJ and Sleep Therapy</p>
-            <ul className="type-body mt-5 space-y-3 text-ink-soft">
+            <p className="type-h4 mt-2.5 font-display leading-[1.2] text-ink">Sydney Centre for TMJ and Sleep Therapy</p>
+            <ul className="type-body mt-4 space-y-2 text-ink-soft">
               <li className="flex gap-3">
                 <MapPin className="mt-1 size-4 shrink-0 text-gold-deep" />
                 {site.address.join(", ")}

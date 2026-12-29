@@ -58,6 +58,22 @@
 }
 .animate-ripple { animation: ripple 2.7s ease-out infinite; }
 
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+[data-state="open"] > .accordion-text-reveal {
+  animation: text-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -114,6 +130,10 @@
        when the loader hides/shows scrolling (otherwise pinned sections
        measured during the loader end up ~15px too wide). */
     scrollbar-gutter: stable;
+  }
+  section[id],
+  [id^="ref-"] {
+    scroll-margin-top: 110px;
   }
   /* Safety net: nothing may cause sideways scrolling.
      `clip` (not `hidden`) so position: sticky keeps working. */
@@ -179,13 +199,13 @@
    * `font-display` (sentence case).
    */
   .type-h2 {
-    @apply text-[30px] sm:text-[36px] md:text-[48px];
+    @apply text-[26px] sm:text-[34px] md:text-[42px];
   }
   .type-h3 {
-    @apply text-[24px] md:text-[32px];
+    @apply text-[22px] md:text-[28px];
   }
   .type-h4 {
-    @apply text-[22px] md:text-[26px];
+    @apply text-[20px] md:text-[23px];
   }
   .type-quote,
   .copy p.type-quote {

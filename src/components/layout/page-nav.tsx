@@ -133,7 +133,7 @@ export function PageNav({ sections }: { sections: readonly PageSection[] }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.96 }}
                 transition={{ duration: 0.45, ease: EASE }}
-                className="absolute right-0 bottom-full mb-2 w-[260px] origin-bottom-right rounded-2xl bg-[#2b2b2b]/95 p-2 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
+                className="absolute right-0 bottom-full mb-2 max-h-[70vh] w-[260px] origin-bottom-right overflow-y-auto rounded-2xl bg-[#2b2b2b]/95 p-2 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
               >
                 <p className="eyebrow px-3 pt-2 pb-1.5 text-[10.5px] text-gold">On this page</p>
                 <ul>

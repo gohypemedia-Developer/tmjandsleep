@@ -19,7 +19,7 @@ const FRAME_DIR = {
 const frameUrl = (dir: string, i: number) => `${dir}/frame_${String(i + 1).padStart(4, "0")}.webp`;
 
 /** How far the user scrolls while the video plays. */
-const SCRUB_DISTANCE = "+=250%";
+const SCRUB_DISTANCE = "+=50%";
 
 export function Hero() {
   const root = useRef<HTMLDivElement>(null);
@@ -151,7 +151,7 @@ export function Hero() {
           gsap
             .timeline({
               defaults: { ease: "none" },
-              scrollTrigger: { trigger: root.current, start: () => `top+=${window.innerHeight * 2.5} top`, end: "bottom top", scrub: true, invalidateOnRefresh: true },
+              scrollTrigger: { trigger: root.current, start: () => `top+=${window.innerHeight * 0.5} top`, end: "bottom top", scrub: true, invalidateOnRefresh: true },
             })
             .to("[data-hero-depth]", { scale: motion ? 0.9 : 1, yPercent: motion ? -6 : 0, duration: 1 }, 0)
             .to("[data-hero-dim]", { opacity: 0.75, duration: 1 }, 0);
@@ -163,14 +163,14 @@ export function Hero() {
   );
 
   return (
-    <div ref={root} data-hero style={{ height: "calc(max(100lvh, 560px) + 250vh)" }}>
+    <div ref={root} data-hero style={{ height: "calc(max(100lvh, 560px) + 50vh)" }}>
       <div ref={stage} className="relative h-[100lvh] min-h-[560px] overflow-hidden bg-[#071417]">
         <div data-hero-depth className="absolute inset-0 origin-top will-change-transform">
         <canvas ref={canvas} data-hero-canvas aria-hidden className="absolute inset-0 h-full w-full will-change-transform" />
 
         {/* Soft shade for legibility: top (header) + bottom-left (copy) */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,20,23,0.55)_0%,rgba(7,20,23,0)_22%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,rgba(7,20,23,0.92)_0%,rgba(7,20,23,0.55)_45%,rgba(7,20,23,0)_75%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,20,23,0.6)_0%,rgba(7,20,23,0)_24%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,rgba(7,20,23,0.95)_0%,rgba(7,20,23,0.65)_48%,rgba(7,20,23,0)_78%)]" />
 
         {/* Heading only — the intro copy lives in the next section */}
         <div className="absolute inset-x-0 bottom-0 pb-[calc(12vh_+_100lvh_-_100svh)] md:pb-[14vh]">

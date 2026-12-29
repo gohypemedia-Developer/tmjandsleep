@@ -14,14 +14,14 @@ import { cn } from "@/lib/utils";
 
 const TRANSITION_MS = 450;
 /** Scroll distance (in svh) that each slide occupies while the panel is docked. */
-const SLIDE_SCROLL_SVH = 60;
+const SLIDE_SCROLL_SVH = 25;
 /** Wheel silence that ends one gesture (mouse notch burst or trackpad momentum). */
 const GESTURE_GAP_MS = 180;
 
 export function Signs() {
   return (
-    <Section tone="light" flush id="symptoms" className="pt-24 sm:pb-20 md:pt-32 md:pb-24">
-      <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-20">
+    <Section tone="light" flush id="symptoms" className="pt-8 sm:pb-8 md:pt-12 md:pb-12">
+      <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-14">
         <SectionHeading tone="light" eyebrow="Understanding your symptoms" title="TMJ and jaw pain symptoms:" accent="what they may be telling you" />
         <Reveal className="copy">
           <p>

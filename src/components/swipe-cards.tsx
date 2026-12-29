@@ -18,6 +18,7 @@ const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p 
 export function SwipeCards({ children, label, tone = "dark" }: { children: ReactNode; label: string; tone?: Tone }) {
   const track = useRef<HTMLDivElement>(null);
   const anim = useRef(0);
+  const userMoved = useRef(false);
   const [active, setActive] = useState(0);
   const count = Children.count(children);
 
@@ -26,6 +27,7 @@ export function SwipeCards({ children, label, tone = "dark" }: { children: React
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+    el.scrollLeft = 0;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -74,9 +76,20 @@ export function SwipeCards({ children, label, tone = "dark" }: { children: React
     anim.current = requestAnimationFrame(step);
   };
 
-  const pause = useAutoAdvance(track, () => slideTo((active + 1) % count), count > 1);
+  const pause = useAutoAdvance(
+    track,
+    () => slideTo((active + 1) % count),
+    count > 1,
+    () => {
+      if (userMoved.current || !track.current) return;
+      cancelSlide();
+      track.current.scrollLeft = 0;
+      setActive(0);
+    },
+  );
 
   const go = (i: number) => {
+    userMoved.current = true;
     pause();
     slideTo((i + count) % count);
   };
@@ -89,8 +102,14 @@ export function SwipeCards({ children, label, tone = "dark" }: { children: React
           role="region"
           aria-roledescription="carousel"
           aria-label={label}
-          onTouchStart={cancelSlide}
-          onPointerDown={cancelSlide}
+          onTouchStart={() => {
+            userMoved.current = true;
+            cancelSlide();
+          }}
+          onPointerDown={() => {
+            userMoved.current = true;
+            cancelSlide();
+          }}
           className={cn(
             "relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 sm:-mx-6 sm:scroll-px-6 sm:px-6",
             "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
